@@ -1,4 +1,5 @@
 x = open(r"C:\Users\rukud\OneDrive\Documents\Fun Stuff\Layers.txt", 'r+')
+y = open(r"C:\Users\rukud\OneDrive\Documents\Fun Stuff\Erosion_history.txt", 'r+')
 # x.seek(0)
 # print(x.read())
 # x.seek(0)
@@ -21,6 +22,24 @@ for i in range(0, len(layers), 1):
      name.append(store[0])
      depth.append(store[1])
      environment.append(store[2])
+
+erosion_history = []
+thickness = [5, 3, 1, 3]
+def erosion_event (total_erosion):
+      total_erosion = int(input('Input the total amount of erosion experienced: ',))
+     #  if total_erosion < thickness:
+     #      thickness[-1] = thickness[-1] - total_erosion
+     #  else:
+     #      del thickness[-1]
+      
+      depth = [i - total_erosion for i in depth] 
+      for i in range(0, len(depth), 1):
+            if depth[i] <= 0:
+                  del depth[i]
+                  del name[i]
+                  del environment[i]
+                  del thickness[i]
+# deal with situation where thickness is removed and carries down to another remaining layer
 
 if input('Would you like to add a new layer: Y/N\n',).capitalize() == 'Y':
      new_name = (input('Layer name: ',)).capitalize()
