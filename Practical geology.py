@@ -8,6 +8,10 @@
 #      strDisplay =   f'{dctIndex.get('Name')} {dctIndex.get('Depth')} {dctIndex.get('Environment')}'
 #      print('Layer ', str(i), ': ', strDisplay) 
 
+name = []
+depth = []
+environment = []
+
 def display_layers(names, depths, environments):
      print('STRATIGRAPHIC COLUMN\n', '_' * 67, '\n')
      for i in range(0, len(names), 1):
@@ -44,7 +48,10 @@ def depositional_event (layer_name, layer_environment, thickness_size):
      depth = [i + thickness_size for i in depth]
 
 #probably going to have to move this to after erosion file opened and populated erosion_history list
-erosion_history = []
+erosion_history = name
+erosion_depth = depth
+thickness = []
+erosion_thickness = []
 def erosion_event (total_erosion):
       total_erosion = int(input('Input the total amount of erosion experienced: ',))
       if total_erosion < thickness:
@@ -66,10 +73,6 @@ txt_layers.seek(0)
 layers = []
 for line in txt_layers:
      layers.append(line.strip())
-
-name = []
-depth = []
-environment = []
 
 for i in range(0, len(layers), 1):
      store = layers[i].split(',')
