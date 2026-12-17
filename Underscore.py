@@ -28,7 +28,10 @@ import customtkinter as ctk
 # str_to_edit = str_to_edit.replace(' ', '_')
 
 # print(str_to_edit)
-
+str_to_edit = ''
+def get_input_box():
+     global str_to_edit
+     str_to_edit = input_box.get()
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")
 
@@ -40,7 +43,7 @@ app.geometry("750x450")
 label = ctk.CTkLabel(
 
      app,
-     text = "Enter desired string:",
+     text = "Input the text that you would like to add underscores to:",
      font = ("Calibri", 28)
 
 )
@@ -51,9 +54,22 @@ input_box = ctk.CTkEntry(
      app,
      placeholder_text = "Input string here...",
      font = ("Calibri", 28),
-     width = 250
+     width = 450
 
 )
 input_box.pack(pady = 40)
 
+return_button = ctk.CTkButton(
+
+     app,
+     font = ("Calibri", 28),
+     text = "Return string",
+     command = print(str_to_edit),
+
+)
+return_button.pack(pady = 45)
+
+
 app.mainloop()
+
+print(str_to_edit)
